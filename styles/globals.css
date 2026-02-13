@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════
+   IgniteIQ Global Styles
+   ═══════════════════════════════════════════ */
+
+@layer base {
+  :root {
+    --brand-slate-900: #1E293B;
+    --brand-red-500: #EF4444;
+    --brand-background: #FAF9F7;
+    --brand-hero: #172033;
+    --brand-blue: #3B82F6;
+    --brand-muted: #64748B;
+    --brand-border: #E2E8F0;
+    --brand-slate-100: #F1F5F9;
+  }
+
+  html {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-brand-background text-brand-slate-900;
+  }
+}
+
+@layer components {
+  /* ── Buttons ────────────────────────────── */
+  .btn-primary {
+    @apply bg-brand-red-500 text-white font-semibold rounded-button
+           px-8 py-3.5 text-[15px] transition-all duration-200
+           hover:brightness-110 active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply bg-brand-slate-900 text-white font-semibold rounded-button
+           px-8 py-3.5 text-[15px] transition-all duration-200
+           hover:bg-opacity-90 active:scale-[0.98];
+  }
+
+  .btn-outline {
+    @apply bg-transparent text-brand-slate-900 font-semibold rounded-button
+           px-8 py-3.5 text-[15px] border border-brand-slate-900
+           transition-all duration-200 hover:bg-brand-slate-100;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-brand-slate-900 font-semibold rounded-button
+           px-8 py-3.5 text-[15px] transition-all duration-200
+           hover:bg-brand-slate-100;
+  }
+
+  /* ── Cards ──────────────────────────────── */
+  .card {
+    @apply bg-white border border-brand-border rounded-lg p-6
+           shadow-[0_1px_3px_rgba(0,0,0,0.04)];
+  }
+
+  /* ── Inputs ─────────────────────────────── */
+  .input {
+    @apply w-full px-4 py-3.5 border border-brand-border rounded-button
+           text-[15px] font-inter bg-white text-brand-slate-900
+           outline-none transition-all duration-200
+           focus:border-brand-red-500 focus:ring-1 focus:ring-brand-red-500/20
+           placeholder:text-brand-muted/50;
+  }
+
+  /* ── Eyebrow Text ───────────────────────── */
+  .eyebrow {
+    @apply text-sm font-medium uppercase tracking-[0.15em] text-brand-red-500;
+  }
+
+  /* ── Red Period (Brand Signature) ───────── */
+  .red-dot::after {
+    content: ".";
+    @apply text-brand-red-500;
+  }
+
+  /* ── Section Spacing ────────────────────── */
+  .section {
+    @apply py-section;
+  }
+
+  .container-page {
+    @apply max-w-page mx-auto px-6;
+  }
+
+  .container-content {
+    @apply max-w-container mx-auto px-6;
+  }
+}
+
+/* ── Score Ring Animation ─────────────────── */
+@keyframes scoreCount {
+  from { --score-display: 0; }
+}
+
+/* ── Smooth page transitions ──────────────── */
+.page-enter {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Radio option hover ───────────────────── */
+.option-card {
+  @apply transition-all duration-150;
+}
+
+.option-card:hover {
+  @apply border-brand-slate-900/30 bg-brand-slate-100/50;
+}
+
+.option-card.selected {
+  @apply border-brand-red-500 bg-brand-red-500/[0.03] border-2;
+}

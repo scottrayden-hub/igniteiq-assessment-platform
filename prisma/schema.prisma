@@ -1,0 +1,90 @@
+// ═══════════════════════════════════════════
+// IgniteIQ Assessment Platform - Database Schema
+// ═══════════════════════════════════════════
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ── User / Account ──────────────────────────
+model User {
+  id            String       @id @default(cuid())
+  name          String
+  email         String       @unique
+  password      String       // bcrypt hashed
+  company       String
+  phone         String?
+  jobTitle      String?
+  role          UserRole     @default(CLIENT)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  assessments   Assessment[]
+
+  @@map("users")
+}
+
+enum UserRole {
+  CLIENT
+  ADMIN
+}
+
+// ── Assessment ──────────────────────────────
+model Assessment {
+  id             String           @id @default(cuid())
+  userId         String
+  user           User             @relation(fields: [userId], references: [id])
+  status         AssessmentStatus @default(IN_PROGRESS)
+
+  // Scores (null until completed)
+  overallScore   Int?
+  peopleScore    Int?
+  dataScore      Int?
+  aiScore        Int?
+  readinessLevel String?          // "AI-Ready", "Developing", "Emerging", "Foundation Needed"
+
+  // Timestamps
+  startedAt      DateTime         @default(now())
+  completedAt    DateTime?
+
+  // Individual answers
+  answers        Answer[]
+
+  @@map("assessments")
+}
+
+enum AssessmentStatus {
+  IN_PROGRESS
+  COMPLETED
+}
+
+// ── Individual Answer ───────────────────────
+model Answer {
+  id           String     @id @default(cuid())
+  assessmentId String
+  assessment   Assessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  questionId   String     // e.g. "p1", "d3", "a5"
+  pillar       String     // "people", "data", "ai"
+  value        Int        // 1-5
+  optionIndex  Int        // Which option was selected
+  answeredAt   DateTime   @default(now())
+
+  @@unique([assessmentId, questionId])
+  @@map("answers")
+}
+
+// ── Audit Log (optional - track key events) ─
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  action    String   // "signup", "assessment_started", "assessment_completed", "scorecard_viewed"
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  @@map("audit_logs")
+}
